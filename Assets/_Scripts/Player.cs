@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
     // Store the horizontal movement input.
     private float _horizontalInput;
     
-    // initialize variables or states before the application starts || https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.Awake.html
+    // initialize variables or states before the application starts.
     private void Awake()
     {
         _movement = new InputMaster();
