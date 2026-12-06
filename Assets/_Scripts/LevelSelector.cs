@@ -11,10 +11,10 @@ public class LevelSelector : MonoBehaviour
     private void Start()
     {
         // Retrieve the current level reached, defaulting to 1 if it doesn't exist.
-        int levelReached = PlayerPrefs.GetInt("levelReached", 1); 
+        var levelReached = PlayerPrefs.GetInt("levelReached", 1); 
 
         // Loop through all existing buttons and set interactability based on player's progress.
-        for (int i = 0; i < levelButtons.Length; i++)
+        for (var i = 0; i < levelButtons.Length; i++)
         {
             // Levels up to levelReached are enabled; higher levels are locked.
             levelButtons[i].interactable = (i + 1 <= levelReached);

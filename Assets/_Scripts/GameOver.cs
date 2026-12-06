@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class GameOver : MonoBehaviour
 {
-    // Find object from game manager and restart the level.
+    // Retry the current level.
     public void Retry()
     {
         GameManager.Instance.Restart();
     }
     
-    // Find object from game manager and load the menu.
+    // Load the main menu.
     public void LoadMenu()
     {
-        GameManager.Instance.LoadMenu();
+        GameManager.Instance.LoadScene("Menu");
     }
 }

@@ -23,24 +23,28 @@ public class Player : MonoBehaviour
     // initialize variables or states before the application starts.
     private void Awake()
     {
+        // Sample horizontal axis value before physics step runs.
         _movement = new InputMaster();
     }
     
     // Called when a component of an active GameObject is first enabled.
     private void OnEnable()
     {
+        // Enable movement.
         _movement.Enable();
     }
     
     // Called when a component itself is disabled or its parent GameObject is deactivated.
     private void OnDisable()
     {
+        // Disable movement.
         _movement.Disable();
     }
 
     // Update is called every frame, if the MonoBehaviour is enabled.
     private void Update()
     {
+        // Read values using the InputMaster.
         _horizontalInput = _movement.Player.Movement.ReadValue<float>();
     }
     
@@ -48,9 +52,10 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         // Stop movement when game is over and level is completed.
-        if (GameManager.GameIsOver || GameManager.LevelIsCompleted)
+        if (GameManager.Instance.CurrentState == GameManager.GameState.GameOver 
+            || GameManager.Instance.CurrentState == GameManager.GameState.LevelCompleted)
         {
-            this.enabled = false;
+            enabled = false;
             return;
         }
         
@@ -87,6 +92,7 @@ public class Player : MonoBehaviour
     // Called when a GameObject or component is about to be destroyed.
     private void OnDestroy()
     {
+        // Free memory and cancel event subscriptions when this object is destroyed.
         _movement.Dispose();
     }
 }

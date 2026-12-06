@@ -1,16 +1,24 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Score : MonoBehaviour
 {
-    // Measure the distance of the player.
-    public Transform player;
-    // Display the changed text.
-    public Text scoreText;
+    // Reference to the player's transform component.
+    [SerializeField] private Transform player;
+    
+    // Reference to the TextMeshPro UI component.
+    [SerializeField] private TextMeshProUGUI scoreText;
 
+    // Store player's current score.
+    public int CurrentScore {get; private set;}
+    
     // Update is called once per frame
-    public void Update()
+    private void Update()
     {
-        scoreText.text = player.position.z.ToString("0");   // Update the score with the player distance.
+        // Get player's z position and round the value to an integer.
+        CurrentScore = Mathf.FloorToInt(player.position.z);
+        
+        // Convert the integer to string.
+        scoreText.text = player.position.z.ToString("0");
     }
 }
